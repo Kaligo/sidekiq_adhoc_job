@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
 
   raise 'RubyGems 2.0 or newer is required to protect against public gem pushes.' unless spec.respond_to?(:metadata)
 
-  spec.metadata['allowed_push_host'] = 'https://rubygems.org'
+  spec.metadata['allowed_push_host'] = 'https://rubygems.pkg.github.com/kaligo'
 
   spec.files         = Dir['lib/**/*'].select { |path| File.file?(path) }
   spec.bindir        = 'exe'
