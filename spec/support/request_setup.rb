@@ -10,7 +10,12 @@ RSpec.shared_context 'request setup' do
   end
 
   def disable_csrf
-    allow_any_instance_of(Sidekiq::Web::CsrfProtection).to receive(:accept?).and_return(true)
+    if defined?(Sidekiq::Web::CsrfProtection)
+      allow_any_instance_of(Sidekiq::Web::CsrfProtection).to receive(:accept?).and_return(true)
+    else
+      # Sidekiq 8.1 replaced the CSRF token with a check of this header
+      header 'Sec-Fetch-Site', 'same-origin'
+    end
   end
 
   let(:app) { Sidekiq::Web }
