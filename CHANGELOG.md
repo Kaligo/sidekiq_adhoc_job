@@ -1,5 +1,8 @@
 # Change Log
 
+## 2.4.2
+- Package the web JavaScript assets, so the published gem keeps the confirmation prompt and the optional params check
+
 ## 2.4.1
 - Fix crash when worker does not define #perform method
 
